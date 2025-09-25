@@ -76,11 +76,11 @@ def scannerView(request):
             if decoded_data:
                 qr_text = decoded_data[0].data.decode('utf-8')
 
-                # ✅ Delete the uploaded image file immediately
+                # Delete the uploaded image file immediately
                 if os.path.exists(file_path):
                     os.remove(file_path)
 
-                # ✅ Extract data from QR
+                # Extract data from QR
                 parts = qr_text.split('|')
                 if len(parts) >= 4:
                     name = parts[0].strip()
@@ -88,7 +88,7 @@ def scannerView(request):
                     start = parts[2].strip()
                     destination = parts[3].strip()
 
-                    # ✅ Try to find and delete matching DB entry
+                    # Try to find and delete matching DB entry
                     match = genQrModel.objects.filter(
                         name=name,
                         email=email,
@@ -97,9 +97,9 @@ def scannerView(request):
                     ).first()
 
                     if match:
-                        match.delete()  # ✅ Delete the entry permanently
+                        match.delete()
 
-                        # ✅ Delete the QR image from qr_codes folder
+                        # Delete the QR image from qr_codes folder
                         qr_filename = f"{start}_{destination}.png"
                         qr_path = os.path.join(settings.MEDIA_ROOT, 'qr_codes', qr_filename)
                         if os.path.exists(qr_path):
