@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}QR Generator{% endblock title %}
+{% block heading %}Plan Your Metro Journey{% endblock heading %}
+
+{% block content %}
+<form method="POST" class="metro-form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="generate-btn">Generate QR Code</button>
+</form>
+{% endblock content %}

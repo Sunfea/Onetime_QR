@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Success{% endblock title %}
+
+{% block heading %}Your QR Code is Ready{% endblock heading %}
+
+{% block content %}
+<div style="text-align: center; padding: 2rem;">
+  <h2>QR Code for {{ name }}</h2>
+  <h3>From - {{start}} | To - {{destination}}</h3>
+
+  {% if qr_url %}
+    <img src="{{ qr_url }}" alt="QR Code" style="max-width: 300px; margin-bottom: 1rem; border: 1px solid #ccc; padding: 10px; border-radius: 8px;">
+    
+    <div style="margin-top: 1rem;">
+      <a href="{{ qr_url }}" download class="btn btn-primary" style="padding: 10px 20px; text-decoration: none;">Download QR Code</a>
+      <a href="{% url 'scanner' %}" class="btn btn-success" style="margin-left: 10px; padding: 10px 20px; text-decoration: none;">Scan QR (Simulate)</a>
+    </div>
+  {% else %}
+    <p style="color: red;">QR image not available. Please try again.</p>
+  {% endif %}
+</div>
+{% endblock content %}

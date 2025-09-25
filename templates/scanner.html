@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}QR Scanner{% endblock title %}
+{% block heading %}Scan Your QR Code{% endblock heading %}
+
+{% block content %}
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  <label for="qr_image">Upload QR Image:</label><br>
+  <input type="file" name="qr_image" accept="image/*" required><br><br>
+  <button type="submit" class="btn btn-success">Scan</button>
+</form>
+
+{% if success %}
+  <p style="color: green; margin-top: 1rem;">{{ success }}</p>
+{% endif %}
+
+{% if error %}
+  <p style="color: red; margin-top: 1rem;">{{ error }}</p>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block heading%}Metro QR Code{% endblock%}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Metro QR Code</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #e3f2fd, #fce4ec);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .navbar {
+            background-color: #6a1b9a;
+        }
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+        .header {
+            text-align: center;
+            padding: 2rem 0;
+        }
+        .header h1 {
+            font-weight: 700;
+            color: #4a148c;
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        .card:hover {
+            transform: scale(1.02);
+        }
+        .badge-journey {
+            background-color: #4a148c;
+            color: white;
+            font-size: 0.9rem;
+        }
+        .footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Metro QR Code</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/qr/generator">QR Generator</a></li>
+                <li class="nav-item"><a class="nav-link" href="/qr/scanner">QR Scanner</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="header">
+        <h1>🚇 Passenger Journey Dashboard</h1>
+        <p class="text-muted">Track every QR-generated metro journey</p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for passenger in data %}
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ passenger.name }}</h5>
+                    <p class="card-text">
+                        <strong>Email:</strong> {{ passenger.email }}<br>
+                        <span class="badge badge-journey">From: {{ passenger.start }} ➡️ To: {{ passenger.destination }}</span>
+                    </p>
+                </div>
+                <div class="card-footer text-muted text-end">
+                    Journey ID: #{{ passenger.id }}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p class="text-muted">No journeys found. Generate a QR to begin!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="footer">
+    &copy; 2025 Metro QR System | Designed by Suraj 🚀
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+{% endblock content %}
